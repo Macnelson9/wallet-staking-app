@@ -1,5 +1,5 @@
-// /app/Providers.tsx
 "use client";
+
 import { gql, request } from "graphql-request";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -56,15 +56,21 @@ export default function GraphRenderer() {
   }, []);
 
   useEffect(() => {
-    gsap.from(".event-card", {
+    gsap.fromTo(".event-card", {
       opacity: 0,
       y: 20,
+    }, {
+      opacity: 1,
+      y: 0,
       duration: 0.6,
       stagger: 0.1,
     });
-    gsap.from(".table-row", {
+    gsap.fromTo(".table-row", {
       opacity: 0,
       x: -10,
+    }, {
+      opacity: 1,
+      x: 0,
       duration: 0.4,
       stagger: 0.05,
       delay: 0.3,
@@ -90,17 +96,17 @@ export default function GraphRenderer() {
                   (item: any, index: number) => (
                     <Card
                       key={item.id}
-                      className="event-card border-border shadow-sm"
+                      className="event-card border-border shadow-sm bg-card/50 backdrop-blur-sm"
                     >
                       <CardContent className="p-4">
                         <div className="space-y-2">
                           <div className="flex justify-between">
                             <strong>#:</strong> <span>{index + 1}</span>
                           </div>
-                          <div className="flex justify-between items-center">
+                          <div className="flex flex-col space-y-1">
                             <strong>ID:</strong>
-                            <div className="flex items-center gap-2">
-                              <span className="truncate max-w-[200px]">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="truncate flex-1 text-sm">
                                 {item.id}
                               </span>
                               <Button
@@ -110,14 +116,14 @@ export default function GraphRenderer() {
                                   navigator.clipboard.writeText(item.id)
                                 }
                               >
-                                <Copy className="h-4 w-4" />
+                                <Copy className="h-4 w-4 flex-shrink-0" />
                               </Button>
                             </div>
                           </div>
-                          <div className="flex justify-between items-center">
+                          <div className="flex flex-col space-y-1">
                             <strong>Staker:</strong>
-                            <div className="flex items-center gap-2">
-                              <span className="truncate max-w-[200px]">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="truncate flex-1 text-sm">
                                 {item.staker}
                               </span>
                               <Button
@@ -127,7 +133,7 @@ export default function GraphRenderer() {
                                   navigator.clipboard.writeText(item.staker)
                                 }
                               >
-                                <Copy className="h-4 w-4" />
+                                <Copy className="h-4 w-4 flex-shrink-0" />
                               </Button>
                             </div>
                           </div>
@@ -144,7 +150,7 @@ export default function GraphRenderer() {
                   )
                 )
               ) : (
-                <Card className="event-card border-border shadow-sm">
+                <Card className="event-card border-border shadow-sm bg-card/50 backdrop-blur-sm">
                   <CardContent className="p-4 text-center">No data</CardContent>
                 </Card>
               )}
@@ -227,17 +233,17 @@ export default function GraphRenderer() {
                   (item: any, index: number) => (
                     <Card
                       key={item.id}
-                      className="event-card border-border shadow-sm"
+                      className="event-card border-border shadow-sm bg-card/50 backdrop-blur-sm"
                     >
                       <CardContent className="p-4">
                         <div className="space-y-2">
                           <div className="flex justify-between">
                             <strong>#:</strong> <span>{index + 1}</span>
                           </div>
-                          <div className="flex justify-between items-center">
+                          <div className="flex flex-col space-y-1">
                             <strong>ID:</strong>
-                            <div className="flex items-center gap-2">
-                              <span className="truncate max-w-[200px]">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="truncate flex-1 text-sm">
                                 {item.id}
                               </span>
                               <Button
@@ -247,14 +253,14 @@ export default function GraphRenderer() {
                                   navigator.clipboard.writeText(item.id)
                                 }
                               >
-                                <Copy className="h-4 w-4" />
+                                <Copy className="h-4 w-4 flex-shrink-0" />
                               </Button>
                             </div>
                           </div>
-                          <div className="flex justify-between items-center">
+                          <div className="flex flex-col space-y-1">
                             <strong>Staker:</strong>
-                            <div className="flex items-center gap-2">
-                              <span className="truncate max-w-[200px]">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="truncate flex-1 text-sm">
                                 {item.staker}
                               </span>
                               <Button
@@ -264,7 +270,7 @@ export default function GraphRenderer() {
                                   navigator.clipboard.writeText(item.staker)
                                 }
                               >
-                                <Copy className="h-4 w-4" />
+                                <Copy className="h-4 w-4 flex-shrink-0" />
                               </Button>
                             </div>
                           </div>
@@ -282,7 +288,7 @@ export default function GraphRenderer() {
                   )
                 )
               ) : (
-                <Card className="event-card border-border shadow-sm">
+                <Card className="event-card border-border shadow-sm bg-card/50 backdrop-blur-sm">
                   <CardContent className="p-4 text-center">No data</CardContent>
                 </Card>
               )}

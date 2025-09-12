@@ -50,6 +50,7 @@ export default function WalletStakingApp() {
   const [currentAction, setCurrentAction] = useState<string | null>(null);
   const { data: hash, writeContract } = useWriteContract();
   const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
+  const queryClient = useQueryClient();
   const CONTRACT_ADDRESS = "0xe9eb81A93215A30Cf8B31153d3A297849663EB8C";
   const TOKEN_ADDRESS = "0x9aDFE6fd2BD03025185BFAB74Ff32cbc0BFd8Ba6";
 
